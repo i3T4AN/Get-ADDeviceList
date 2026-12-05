@@ -1,3 +1,8 @@
+param(
+    [string]$OU,
+    [string]$CSVpath
+)
+
 # CONFIG BLOCK
 $config = @{
     DebugMode        = $true
@@ -5,11 +10,6 @@ $config = @{
     BaseOU           = "OU=#INSERT_BASE_OU_HERE,DC=#INSERT_DC1_HERE,DC=#INSERT_DC2_HERE,DC=#INSERT_DC3_HERE"
     DefaultCSVFolder = "#INSERT_DEFAULT_PATH_HERE"
 }
-
-param(
-    [string]$OU,         
-    [string]$CSVpath     
-)
 
 $debug    = $config.DebugMode
 $domain   = $config.DomainName
