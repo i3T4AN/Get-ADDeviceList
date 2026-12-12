@@ -54,7 +54,12 @@ function Get-ADComputers {
         Properties  = $Properties
     }
 
-    Get-ADComputer @params | Select-Object Name, DistinguishedName, OperatingSystem, LastLogonDate, Enabled
+    Get-ADComputer @params -ErrorAction Stop | Select-Object Name, DistinguishedName, OperatingSystem, LastLogonDate, Enabled
+}
+
+function Export-DeviceList {
+    param($Computers, [string]$Path)
+    $Computers | Export-Csv -LiteralPath $Path -NoTypeInformation -ErrorAction Stop
 }
 
 # EXECUTION BLOCK
@@ -65,15 +70,25 @@ if ($debug) {
     Write-Host "CSV path: $outputCSV`n"
 }
 
-$computers = Get-ADComputers `
-    -Server $domain `
-    -SearchBase $targetOU
+try {
+    $computers = Get-ADComputers -Server $domain -SearchBase $targetOU
+}
+catch {
+    Write-Error "Unable to query the requested device list: $_"
+    exit 1
+}
 
 if ($debug) {
     $computers | Format-Table -AutoSize
     Write-Host "`n(No CSV file was created. Debug mode is ON.)"
 }
 else {
-    $computers | Export-Csv -Path $outputCSV -NoTypeInformation
-    Write-Host "Device list exported to $outputCSV"
+    try {
+        Export-DeviceList -Computers $computers -Path $outputCSV
+        Write-Host "Device list exported to $outputCSV"
+    }
+    catch {
+        Write-Error "Device list export failed: $_"
+        exit 1
+    }
 }
