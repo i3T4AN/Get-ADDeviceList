@@ -1,3 +1,8 @@
+# i3T4AN (Ethan Blair)
+# Project: Get-ADDeviceList
+# File: tests/ExportFailure.Tests.ps1
+# First tracked: 2026-12-31
+
 # Only load the pure export helper; no AD command is executed.
 $tokens = $null
 $errors = $null

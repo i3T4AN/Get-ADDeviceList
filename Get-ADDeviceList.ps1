@@ -1,3 +1,8 @@
+# i3T4AN (Ethan Blair)
+# Project: Get-ADDeviceList
+# File: Get-ADDeviceList.ps1
+# First tracked: 2025-10-21
+
 param(
     [string]$OU,
     [string]$CSVpath

@@ -1,3 +1,8 @@
+# i3T4AN (Ethan Blair)
+# Project: Get-ADDeviceList
+# File: tests/EntryPoint.Tests.ps1
+# First tracked: 2026-12-31
+
 # Parse only; never query the domain.
 $tokens = $null
 $errors = $null
